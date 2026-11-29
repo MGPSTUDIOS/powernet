@@ -1,0 +1,15 @@
+{
+  "name": "powernet-agent-browser",
+  "version": "1.0.0",
+  "description": "Parallel virtual browsers for AI agents: MCP server + session viewer. CDP-only, never touches the real mouse.",
+  "type": "module",
+  "scripts": {
+    "mcp": "node mcp-server.js",
+    "viewer": "node viewer-server.js",
+    "viewer-app": "node launch-app.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "ws": "^8.18.0"
+  }
+}

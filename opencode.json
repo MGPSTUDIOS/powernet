@@ -1,0 +1,8 @@
+{
+  "mcp": {
+    "powernet": {
+      "type": "local",
+      "command": ["node", "C:/Users/GeGubarenkov/Desktop/POWERSHELL NET/agent-browser/mcp-server.js"]
+    }
+  }
+}

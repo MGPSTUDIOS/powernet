@@ -1,0 +1,61 @@
+# temp powernet sessions
+powernet_sess_*
+
+# screenshots - local only
+screenshots/*.jpg
+screenshots/*.png
+
+# temp ps1 helpers (not part of product)
+*_ps.ps1
+check_*.ps1
+inspect_*.ps1
+hook*.ps1
+wordwall*.ps1
+yana*.ps1
+probe_*.ps1
+fetch_*.ps1
+submit_*.ps1
+verify*.ps1
+dump_*.ps1
+honest_*.ps1
+recreate_*.ps1
+find_*.ps1
+fix_*.ps1
+game_*.ps1
+search_*.ps1
+sniff_*.ps1
+extract_*.ps1
+do_*.ps1
+click_*.ps1
+window._*
+a.href
+msg_cyr.txt
+e.textContent*
+
+# ide
+.idea/
+.vscode/
+*.log
+
+# temp zips
+*.zip
+
+# OS + macOS junk inside sounds pack
+Thumbs.db
+Desktop.ini
+.DS_Store
+**/.DS_Store
+__MACOSX/
+**/__MACOSX/
+sounds/rpg_sound_pack/__MACOSX
+sounds/rpg_sound_pack/.DS_Store
+POWERNET_v3.zip
+AI_INSTRUCTIONS.md
+.venv/
+
+# node
+node_modules/
+npm-debug.log*
+
+# rust
+powernetd/target/

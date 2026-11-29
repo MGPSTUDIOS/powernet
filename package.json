@@ -1,0 +1,50 @@
+{
+  "name": "@mgp-studios/powernet",
+  "version": "3.0.0",
+  "description": "POWERNET v3 — Full Browser for AI Agents (Edge/Chrome CDP, MCP stdio/SSE, SSE viewer)",
+  "author": "MGP STUDIOS BY gosha244",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MGP-STUDIOS/powernet.git"
+  },
+  "homepage": "https://github.com/MGP-STUDIOS/powernet#readme",
+  "bugs": {
+    "url": "https://github.com/MGP-STUDIOS/powernet/issues"
+  },
+  "keywords": [
+    "browser",
+    "cdp",
+    "mcp",
+    "ai-agents",
+    "automation",
+    "edge",
+    "chrome",
+    "viewer",
+    "sse"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "bin": {
+    "powernet": "./POWERNET.cmd"
+  },
+  "files": [
+    "POWERNET.ps1",
+    "POWERNET.cmd",
+    "install.cmd",
+    "uninstall.cmd",
+    "lib/",
+    "agent-browser/",
+    "powernetd/src/",
+    "powernetd/Cargo.toml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "powershell -ExecutionPolicy Bypass -File scripts/test_publish_dry.ps1",
+    "mcp": "node agent-browser/mcp-server.js",
+    "viewer": "node agent-browser/viewer-server.js"
+  }
+}
