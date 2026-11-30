@@ -66,5 +66,10 @@ tests/
 # sounds - internal only (big assets)
 sounds/
 
+# logo helpers (local only)
+make_logo*.ps1
+show_fonts.ps1
+assets/font-*.png
+
 # rust
 powernetd/target/
