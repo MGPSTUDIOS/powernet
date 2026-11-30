@@ -60,5 +60,11 @@ npm-debug.log*
 # studio - internal only
 .studio/
 
+# tests - internal only
+tests/
+
+# sounds - internal only (big assets)
+sounds/
+
 # rust
 powernetd/target/
