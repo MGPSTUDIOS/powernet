@@ -6,7 +6,7 @@
 [![PowerShell](https://img.shields.io/badge/powershell-5.1-blue)](https://learn.microsoft.com/powershell/)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-green)](https://nodejs.org/)
 
-**POWERNET v3** — Full Browser for AI Agents: parallel isolated Edge/Chrome sessions via CDP, MCP for agents, SSE viewer for humans. Rust daemon `powernetd` + thin Node clients. Author **MGP STUDIOS BY gosha244**.
+**POWERNET v3** — Full Browser for AI Agents: parallel isolated headless sessions via CDP, MCP for agents, SSE viewer for humans. Rust daemon `powernetd` + thin Node clients. Author **MGP STUDIOS BY gosha244**.
 
 ## Install
 
@@ -22,13 +22,13 @@ cargo install powernet
 powernetd --help
 ```
 
-> Compat: `POWERNET.ps1` shim still works standalone without `powernetd` (fallback to local Edge CDP).
+> Compat: `POWERNET.ps1` shim still works standalone without `powernetd` (fallback to local headless CDP).
 
 ## Quick start
 
 ```
 cd "C:\Users\GeGubarenkov\Desktop\POWERSHELL NET"
-.\POWERNET https://example.com          # open site in Edge (GUI)
+.\POWERNET https://example.com          # open site (headless)
 .\POWERNET --action info                # get current page info
 .\POWERNET --action dom                 # get HTML
 .\POWERNET --action text                # get readable text
@@ -37,7 +37,7 @@ cd "C:\Users\GeGubarenkov\Desktop\POWERSHELL NET"
 .\POWERNET --action errors              # JS errors + console logs
 .\POWERNET --action cookies             # browser cookies
 .\POWERNET --action screenshot --path C:\Temp\page.png
-.\POWERNET --action stop                # close Edge
+.\POWERNET --action stop                # close session
 ```
 
 ## How AI (opencode) uses it
@@ -78,9 +78,9 @@ cd "C:\Users\GeGubarenkov\Desktop\POWERSHELL NET"
 | `errors` | — | JS errors + console + network |
 | `cookies` | — | All browser cookies |
 | `screenshot` | `--path FILE` | Save PNG screenshot |
-| `stop` | — | Close Edge |
+| `stop` | — | Close session |
 
-Options: `--port N` (CDP port, default 9223), `--no-start` (don't start Edge), `--clean` (clear profile)
+Options: `--port N` (CDP port, default 9223), `--no-start` (don't start daemon), `--clean` (clear profile)
 
 ## Headless mode (v1 compat)
 
@@ -93,4 +93,3 @@ Options: `--port N` (CDP port, default 9223), `--no-start` (don't start Edge), `
 ## Requirements
 
 - Windows 10/11, PowerShell 5.1
-- Microsoft Edge (pre-installed)
