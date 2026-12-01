@@ -27,6 +27,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     { name: 'browser_scroll', description: 'Virtual wheel scroll via CDP', inputSchema: { type: 'object', properties: { session: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' }, deltaY: { type: 'number' } }, required: ['session'] } },
     { name: 'browser_js', description: 'Evaluate JS in session page', inputSchema: { type: 'object', properties: { session: { type: 'string' }, script: { type: 'string' } }, required: ['session', 'script'] } },
     { name: 'browser_screenshot', description: 'Capture session page screenshot (base64 jpeg, for agent vision)', inputSchema: { type: 'object', properties: { session: { type: 'string' } }, required: ['session'] } },
+    { name: 'browser_cookies_get', description: 'Get cookies of session page (CDP Storage.getCookies)', inputSchema: { type: 'object', properties: { session: { type: 'string' } }, required: ['session'] } },
+    { name: 'browser_cookies_set', description: 'Set cookies in session (CDP Storage.setCookies). cookies: [{name,value,domain}] or raw \"a=b; c=d\" with url', inputSchema: { type: 'object', properties: { session: { type: 'string' }, cookies: { type: 'string', description: 'JSON array or raw \"a=b; c=d\" string' }, url: { type: 'string' } }, required: ['session', 'cookies'] } },
   ],
 }));
 
@@ -171,6 +173,46 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
         const port = portOf(a.session);
         const b64 = await cdpScreenshot(port);
         return { content: [{ type: 'image', data: b64, mimeType: 'image/jpeg' }] };
+      }
+      case 'browser_cookies_get': {
+        const port = portOf(a.session);
+        const r = await cdpSend(port, 'Storage.getCookies', {});
+        const list = r?.result?.cookies || [];
+        return text(JSON.stringify(list.map(c => ({ name: c.name, value: String(c.value).slice(0,60), domain: c.domain, path: c.path, expires: c.expires }))));
+      }
+      case 'browser_cookies_set': {
+        const port = portOf(a.session);
+        let arr = [];
+        const raw = String(a.cookies || '').trim();
+        try {
+          const parsed = JSON.parse(raw);
+          arr = Array.isArray(parsed) ? parsed : [parsed];
+        } catch {
+          // raw "a=b; c=d" form
+          arr = raw.split(';').map(s => s.trim()).filter(Boolean).map(pair => {
+            const i = pair.indexOf('=');
+            return { name: pair.slice(0, i).trim(), value: pair.slice(i + 1).trim() };
+          }).filter(c => c.name);
+        }
+        // need a URL for domain-less cookies: use page URL
+        let pageUrl = a.url;
+        if (!pageUrl) { try { pageUrl = await cdpEvaluate(port, 'document.URL'); } catch {} }
+        let set = 0;
+        for (const c of arr) {
+          if (!c.name) continue;
+          const params = { name: c.name, value: String(c.value ?? '') };
+          if (c.domain) params.domain = c.domain;
+          else if (pageUrl && pageUrl.startsWith('http')) params.url = pageUrl;
+          else if (pageUrl) params.url = pageUrl;
+          if (c.path) params.path = c.path;
+          if (c.expires) params.expires = c.expires;
+          if (c.httpOnly !== undefined) params.httpOnly = !!c.httpOnly;
+          if (c.secure !== undefined) params.secure = !!c.secure;
+          if (c.sameSite) params.sameSite = c.sameSite;
+          await cdpSend(port, 'Storage.setCookies', { cookies: [params] }).catch(e => { throw new Error('setCookies failed for ' + c.name + ': ' + e.message); });
+          set++;
+        }
+        return text(`set ${set} cookies`);
       }
       default: throw new Error('Unknown tool: ' + name);
     }
